@@ -1,0 +1,114 @@
+[
+  {
+    "name": "cat-fed",
+    "width": 384,
+    "height": 384,
+    "bytes": 101951,
+    "cornerAlpha": 0
+  },
+  {
+    "name": "dog-fed",
+    "width": 384,
+    "height": 384,
+    "bytes": 102306,
+    "cornerAlpha": 0
+  },
+  {
+    "name": "rabbit-fed",
+    "width": 384,
+    "height": 384,
+    "bytes": 81089,
+    "cornerAlpha": 0
+  },
+  {
+    "name": "dinosaur-fed",
+    "width": 384,
+    "height": 384,
+    "bytes": 98616,
+    "cornerAlpha": 0
+  },
+  {
+    "name": "frog-fed",
+    "width": 384,
+    "height": 384,
+    "bytes": 99713,
+    "cornerAlpha": 0
+  },
+  {
+    "name": "cat-play",
+    "width": 384,
+    "height": 384,
+    "bytes": 102935,
+    "cornerAlpha": 0
+  },
+  {
+    "name": "dog-play",
+    "width": 384,
+    "height": 384,
+    "bytes": 103915,
+    "cornerAlpha": 0
+  },
+  {
+    "name": "rabbit-play",
+    "width": 384,
+    "height": 384,
+    "bytes": 85228,
+    "cornerAlpha": 0
+  },
+  {
+    "name": "dinosaur-play",
+    "width": 384,
+    "height": 384,
+    "bytes": 103317,
+    "cornerAlpha": 0
+  },
+  {
+    "name": "frog-play",
+    "width": 384,
+    "height": 384,
+    "bytes": 96262,
+    "cornerAlpha": 0
+  },
+  {
+    "name": "bowl",
+    "width": 192,
+    "height": 192,
+    "bytes": 34779,
+    "cornerAlpha": 0
+  },
+  {
+    "name": "cookie",
+    "width": 192,
+    "height": 192,
+    "bytes": 36872,
+    "cornerAlpha": 0
+  },
+  {
+    "name": "pudding",
+    "width": 192,
+    "height": 192,
+    "bytes": 31702,
+    "cornerAlpha": 0
+  },
+  {
+    "name": "starball",
+    "width": 192,
+    "height": 192,
+    "bytes": 34061,
+    "cornerAlpha": 0
+  },
+  {
+    "name": "fortune",
+    "width": 192,
+    "height": 192,
+    "bytes": 27704,
+    "cornerAlpha": 0
+  },
+  {
+    "name": "backpack",
+    "width": 192,
+    "height": 192,
+    "bytes": 41182,
+    "cornerAlpha": 0
+  }
+]

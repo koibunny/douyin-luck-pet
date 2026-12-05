@@ -1,0 +1,9 @@
+[
+  ["act","click","--target","text:小黄帽","--expect","text:免费试穿中"],
+  ["shot","--area","face","--name","wardrobe-preview"],
+  ["act","click","--target","text:兑换30点好运值","--expect","text:给小伙伴用上"],
+  ["act","click","--target","text:给小伙伴用上","--expect","gone:小伙伴正在忙…"],
+  ["shot","--area","face","--name","wardrobe-owned"],
+  ["read","text"],
+  ["read","console","--level","error"]
+]

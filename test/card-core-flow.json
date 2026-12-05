@@ -1,0 +1,19 @@
+[
+  ["act","click","--target","text:抽今日签","--expect","text:收好这份祝福"],
+  ["shot","--area","face","--name","fortune"],
+  ["act","click","--target","text:收好这份祝福","--expect","text:喂养"],
+  ["act","click","--target","text:喂养","--expect","text:每日主粮"],
+  ["shot","--area","face","--name","feed-menu"],
+  ["act","click","--target","text:喂一份","--expect","text:亲密度加4"],
+  ["shot","--area","face","--name","fed"],
+  ["act","click","--target","text:喂养","--expect","text:每日主粮"],
+  ["act","click","--target","text:喂一颗","--occurrence","0","--expect","text:亲密度加2"],
+  ["act","click","--target","text:换装","--expect","text:今天想穿哪一件"],
+  ["act","click","--target","text:小黄帽","--expect","text:免费试穿中"],
+  ["shot","--area","face","--name","wardrobe-preview"],
+  ["act","click","--target","text:兑换30点好运值","--expect","text:给小伙伴用上"],
+  ["act","click","--target","text:给小伙伴用上","--expect","gone:小伙伴正在忙…"],
+  ["shot","--area","face","--name","wardrobe-owned"],
+  ["read","text"],
+  ["read","console","--level","error"]
+]

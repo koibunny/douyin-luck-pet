@@ -1,0 +1,18 @@
+[
+  ["act","click","--target","css:.room-backpack","--expect","text:5点兑换"],
+  ["act","click","--target","text:5点兑换","--expect","text:背包 1份","--expect","gone:马上就好…"],
+  ["act","click","--target","text:喂养","--expect","text:饼干"],
+  ["act","click","--target","text:饼干","--expect","text:好吃！","--expect","gone:正在准备好吃的…","--expect","text:亲密 +2"],
+  ["wait","ms:350"],
+  ["shot","--name","v2-fed-final"],
+  ["act","click","--target","text:换装","--expect","text:头饰"],
+  ["act","click","--target","text:小黄帽","--expect","text:穿上小黄帽"],
+  ["act","click","--target","text:穿上小黄帽","--expect","text:已经用上小黄帽","--expect","gone:马上就好…"],
+  ["wait","ms:250"],
+  ["shot","--name","v2-outfit-final"],
+  ["act","click","--target","text:陪玩","--expect","text:已接住 0/3"],
+  ["act","click","--target","text:结束陪玩","--expect","text:今日祝福已收好","--expect","gone:正在收好这次快乐…"],
+  ["act","click","--target","css:.room-pet-spot","--expect","text:亲密 +2"],
+  ["read","map"],
+  ["read","console","--level","error"]
+]

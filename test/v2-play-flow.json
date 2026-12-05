@@ -1,0 +1,12 @@
+[
+  ["act","click","--target","text:陪玩","--expect","text:已接住 0/3"],
+  ["act","click","--target","css:.room-star-target","--expect","text:已接住 1/3"],
+  ["wait","text:一起点亮小星星"],
+  ["act","click","--target","css:.room-star-target","--expect","text:已接住 2/3"],
+  ["wait","text:一起点亮小星星"],
+  ["act","click","--target","css:.room-star-target","--expect","text:已接住 3/3","--shot","v2-playing"],
+  ["wait","gone:正在收好这次快乐…","text:今日祝福已收好"],
+  ["shot","--name","v2-play-result"],
+  ["read","text"],
+  ["read","console","--level","error"]
+]

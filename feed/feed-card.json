@@ -1,0 +1,20 @@
+{
+  "AppID": "",
+  "CardAppID": "",
+  "PlanName": "今日好运宠物屋 - 每日抽签宠物养成",
+  "TemplateType": 5,
+  "TemplateStyleType": 6,
+  "DataFetchMode": "dynamic",
+  "CardBackgroundUrl": "https://lf-aihub.douyinpic.com/obj/developer/card_7715290298368871187_ext/8e49f5ad3f49.png",
+  "BgMusicUrl": "https://lf-aihub.douyinvod.com/obj/developer/card_7703969601052379938_ext/a1a7e4139985.mp3",
+  "Button": "来养小宠物",
+  "RecommendReasonPrefix": "每日抽签",
+  "RecommendReasonSuffix": "养宠物",
+  "PrimaryColor": "#794f20",
+  "ContentInfoList": [
+    {
+      "PageIndex": "pages/index/index",
+      "PageURL": ""
+    }
+  ]
+}

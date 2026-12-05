@@ -1,0 +1,46 @@
+# Secrets, account state and platform project bindings
+.env
+.env.*
+!.env.example
+.dycard/
+.agents/
+.claude/
+.cursor/
+.trae/
+.workbuddy/
+.vscode/
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+*service-account*.json
+
+# Local tools, caches and generated builds
+.tmp/
+.temp/
+.rn_temp/
+.home/
+.swc/
+.turbo/
+.pnpm-store/
+.vibecoding/
+node_modules/
+dist/
+dist-web/
+dist-tt/
+deploy_versions/
+opencard/.cache-inputs/
+upload-assets/
+coverage/
+*.log
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
+
+# Runtime data must stay outside source control
+*.sqlite
+*.sqlite3
+*.db
+*.sql.gz
+*.dump

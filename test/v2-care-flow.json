@@ -1,0 +1,13 @@
+[
+  ["wait","text:奶糖","text:抽签"],
+  ["shot","--name","v2-home-ready"],
+  ["act","click","--target","text:喂养","--expect","text:主粮","--shot","v2-feed-menu"],
+  ["act","click","--target","text:主粮","--expect","text:亲密 +4","--shot","v2-fed"],
+  ["act","click","--target","text:饼干","--expect","text:♥ 亲密 8","--shot","v2-snack"],
+  ["act","click","--target","text:抽签","--expect","text:幸运色","--shot","v2-fortune"],
+  ["act","click","--target","text:换装","--expect","text:头饰"],
+  ["act","click","--target","text:小黄帽","--expect","text:试穿中","--shot","v2-outfit-preview"],
+  ["read","text"],
+  ["read","map"],
+  ["read","console","--level","error"]
+]

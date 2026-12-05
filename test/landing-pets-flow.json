@@ -1,0 +1,13 @@
+[
+  ["act","click","--target","text:小狗","--expect","text:见到你就忍不住摇尾巴"],
+  ["shot","--name","landing-dog"],
+  ["act","click","--target","text:兔子","--expect","text:软乎乎的安静小伙伴"],
+  ["shot","--name","landing-rabbit"],
+  ["act","click","--target","text:恐龙","--expect","text:个子小小，勇气大大"],
+  ["shot","--name","landing-dinosaur"],
+  ["act","click","--target","text:青蛙","--expect","text:把平凡日子过得呱呱乐"],
+  ["shot","--name","landing-frog"],
+  ["act","click","--target","text:猫咪","--expect","text:喜欢晒太阳，也喜欢你"],
+  ["read","text"],
+  ["read","console","--level","error"]
+]

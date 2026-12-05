@@ -1,0 +1,13 @@
+[
+  ["act","click","--target","text:陪玩","--expect","text:一起接好运星"],
+  ["act","click","--target","css:.pet-play-star","--expect","gone:★"],
+  ["wait","text:★"],
+  ["act","click","--target","css:.pet-play-star","--expect","gone:★"],
+  ["wait","text:★"],
+  ["act","click","--target","css:.pet-play-star","--expect","text:完成 3 / 3"],
+  ["shot","--area","face","--name","playing"],
+  ["wait","text:配合真默契"],
+  ["shot","--area","face","--name","played"],
+  ["read","text"],
+  ["read","console","--level","error"]
+]

@@ -1,0 +1,18 @@
+[
+  ["wait","text:小奶糖","text:今日祝福已收好","stable"],
+  ["shot","--name","v2-landing-delivery"],
+  ["read","map"],
+  ["act","click","--target","text:换装","--expect","text:头饰"],
+  ["act","click","--target","text:小黄帽","--expect","text:已穿戴小黄帽"],
+  ["wait","ms:300"],
+  ["shot","--name","v2-wardrobe-delivery"],
+  ["act","click","--target","text:陪玩","--expect","text:已接住 0/3"],
+  ["wait","ms:350"],
+  ["shot","--name","v2-play-delivery"],
+  ["act","click","--target","text:结束陪玩","--expect","text:今日祝福已收好","--expect","gone:正在收好这次快乐…"],
+  ["read","console","--level","error"],
+  ["open"],
+  ["wait","text:小奶糖","text:今日祝福已收好","stable"],
+  ["shot","--name","v2-card-delivery"],
+  ["shot","--area","face","--name","v2-face-delivery"]
+]

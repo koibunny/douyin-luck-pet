@@ -1,0 +1,33 @@
+.portrait { position: relative; width: 100%; height: 100%; flex-shrink: 0; }
+.portrait-image { width: 100%; height: 100%; flex-shrink: 0; }
+.portrait-reaction-image { position: absolute; width: 100%; height: 100%; top: 0; left: 0; flex-shrink: 0; }
+.portrait-play { animation: pet-hop 0.5s ease-out; }
+.portrait-celebrate { animation: pet-hop 0.65s ease-in-out 3; }
+.portrait-fed { animation: pet-chew 0.6s ease-in-out 3; }
+.portrait-pat { animation: pet-nuzzle 0.7s ease-in-out 2; }
+.portrait-draw { animation: pet-hop 0.6s ease-in-out 3; }
+.pet-hat { position: absolute; top: 12%; left: 28%; width: 44%; height: 14%; flex-shrink: 0; transform: rotate(-9deg); }
+.portrait-rabbit .pet-hat { top: 33%; }
+.portrait-frog .pet-hat { top: 9%; left: 34%; width: 32%; }
+.pet-hat-top { position: absolute; top: 0; left: 16%; width: 68%; height: 78%; background: linear-gradient(135deg,#fff1b4,#f1b84c); border-radius: 48% 48% 14% 14%; flex-shrink: 0; }
+.pet-hat-brim { position: absolute; bottom: 0; left: 0; width: 100%; height: 28%; background: linear-gradient(180deg,#ffdc82,#d79a3a); border-radius: 50%; flex-shrink: 0; }
+.pet-crown { position: absolute; top: 12%; left: 27%; width: 46%; height: 20%; display: flex; flex-direction: row; align-items: center; justify-content: center; flex-shrink: 0; transform: rotate(-9deg); }
+.portrait-rabbit .pet-crown { top: 33%; }
+.pet-crown-star { color: #ffd36e; flex-shrink: 0; }
+.crown-high { transform: translateY(-5px); }
+.pet-bow { position: absolute; top: 65%; left: 34%; width: 32%; height: 12%; flex-shrink: 0; }
+.portrait-rabbit .pet-bow { top: 71%; }
+.pet-bow-left,.pet-bow-right { position: absolute; top: 7%; width: 48%; height: 85%; background: linear-gradient(135deg,#ff9d9d,#cc5269); border-radius: 40% 25% 25% 40%; flex-shrink: 0; }
+.pet-bow-left { left: 0; transform: rotate(13deg); }
+.pet-bow-right { right: 0; transform: rotate(-13deg); }
+.pet-bow-knot { position: absolute; top: 18%; left: 42%; width: 20%; height: 65%; background: #f07d8d; border-radius: 30%; flex-shrink: 0; }
+.pet-scarf { position: absolute; top: 65%; left: 30%; width: 40%; height: 9%; border-radius: 35%; background: linear-gradient(135deg,#aee5c9,#4caa8f); flex-shrink: 0; }
+.portrait-rabbit .pet-scarf { top: 71%; }
+.pet-scarf-tail { position: absolute; top: 40%; left: 65%; width: 27%; height: 180%; border-radius: 10%; background: #78c9aa; transform: rotate(-10deg); flex-shrink: 0; }
+.pet-heart { position: absolute; right: 5%; top: 20%; flex-shrink: 0; animation: heart-float 1s ease-out 2; }
+.pet-heart-text { color: #ffb0aa; flex-shrink: 0; }
+@keyframes pet-chew { 0%,100% { transform: scale(1); } 50% { transform: scale(1.045,0.97); } }
+@keyframes pet-nuzzle { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(-5deg); } }
+@keyframes pet-hop { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes heart-float { 0% { transform: translateY(0); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(-22px); opacity: 0; } }
+
