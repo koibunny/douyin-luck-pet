@@ -1,17 +1,20 @@
 import { View, Text, Image } from '@tarojs/components';
 import { Input } from '@/components/ui/input';
 import { useEffect, useState } from 'react';
+import { useShareAppMessage } from '@tarojs/taro';
 import { CustomNavSpace } from '@/components/custom-nav-space';
 import { PetPortrait } from '@/components/pet-portrait';
 import { usePetGame } from '@/hooks/use-pet-game';
 import type { ActionInput, ItemDefinition, PetId } from '@/types/game';
 import { RoomSurface } from '@/components/room-surface';
 import { isValidPetName, normalizePetNameInput } from '@/lib/pet-name';
+import { PET_SHARE } from '@/lib/share-cover';
 
 type Panel = 'home' | 'fortune' | 'feed' | 'wardrobe' | 'bag' | 'pets' | 'name' | 'growth' | 'history';
 type Slot = 'head' | 'neck' | 'toy';
 
 export default function Index() {
+  useShareAppMessage(() => ({ ...PET_SHARE }));
   const game = usePetGame(), { data, busy, playing } = game;
   const [panel, setPanel] = useState<Panel>('home'), [species, setSpecies] = useState<PetId>('cat');
   const [nameDraft, setNameDraft] = useState(''), [localError, setLocalError] = useState('');
