@@ -6,5 +6,5 @@ export class GameController {
   constructor(private readonly game: GameService) {}
   @Post('action')
   @HttpCode(200)
-  action(@Headers('x-tt-openid') openId: string | undefined, @Headers('openid') sdkOpenId: string | undefined, @Body() input: ActionInput) { return this.game.action(openId || sdkOpenId, input); }
+  action(@Headers('x-tt-openid') openId: string | undefined, @Headers('openid') sdkOpenId: string | undefined, @Headers('x-dy-delegatetoken') delegateToken: string | undefined, @Headers('x-tt-logid') logid: string | undefined, @Body() input: ActionInput) { return this.game.action(openId || sdkOpenId, input, { delegateToken, logid }); }
 }

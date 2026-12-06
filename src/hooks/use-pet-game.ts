@@ -9,7 +9,7 @@ export function usePetGame() {
     const response = await Network.request<DyCardApiResponse>({ url: '/api/dy_card/data', method: 'GET' });
     if (!response.data?.success) throw new Error(response.data?.message || '宠物存档暂时没连上');
     const next = JSON.parse(response.data.data) as CardData;
-    if (next.contractVersion !== 'luck-pet-2.0.0') throw new Error('宠物屋已更新，请重新进入');
+    if (next.contractVersion !== 'luck-pet-2.1.0') throw new Error('宠物屋已更新，请重新进入');
     return next;
   }, []);
   const send = useCallback(async (input: ActionInput) => {

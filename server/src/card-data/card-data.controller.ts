@@ -15,6 +15,7 @@ export class CardDataController {
     @Headers('x-tt-openid') openId?: string,
     @Headers('x-dy-delegatetoken') delegateToken?: string,
     @Headers('openid') sdkOpenId?: string,
+    @Headers('x-tt-logid') logid?: string,
     @Req() request?: { raw: { socket: { remoteAddress?: string } }; headers: Record<string, unknown> },
   ): Promise<{ success: boolean; data: string; message?: string }> {
     // CLI 的本机预取不经过登录网关。仅开发环境的回环读请求使用平台注入的
@@ -26,6 +27,6 @@ export class CardDataController {
       && !request?.headers['x-forwarded-for'] && !request?.headers.origin;
     const previewOpenId = localPreview ? process.env.DOUYIN_OPENID : undefined;
     if (!openId && !sdkOpenId) console.log('[pet-preview-identity]', { environment: process.env.APP_ENV, loopback, forwarded: Boolean(request?.headers['x-forwarded-for']), origin: Boolean(request?.headers.origin), configured: Boolean(process.env.DOUYIN_OPENID) });
-    return this.cardDataService.buildDyCardResponse(openId || sdkOpenId || previewOpenId, delegateToken);
+    return this.cardDataService.buildDyCardResponse(openId || sdkOpenId || previewOpenId, delegateToken, logid);
   }
 }

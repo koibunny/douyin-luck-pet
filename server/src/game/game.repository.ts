@@ -1,4 +1,4 @@
-import { Injectable, ServiceUnavailableException } from '@nestjs/common';
+import { BadRequestException, Injectable, ServiceUnavailableException } from '@nestjs/common';
 import type { RowDataPacket } from 'mysql2/promise';
 import { getConnection } from '../lib/db';
 import { requireDatabaseInitialization } from '../lib/database-initialization';
@@ -18,7 +18,8 @@ export class GameRepository {
     const [rows] = await pool.execute<AccountRow[]>('SELECT state_json FROM pet_accounts WHERE owner_hash = ? LIMIT 1', [owner]);
     return rows[0]?.state_json ? decode(rows[0].state_json) : null;
   }
-  async apply(owner: string, input: ActionInput): Promise<Receipt> {
+  async apply(owner: string, input: ActionInput, approvedName?: string): Promise<Receipt> {
+    if ((input.action === 'rename' || ((input.action === 'adopt' || input.action === 'switch') && input.name !== undefined)) && (approvedName === undefined || input.name !== approvedName)) throw new BadRequestException('名字尚未完成安全检测，请重试');
     this.guard();
     const pool = await getConnection();
     for (let attempt = 0; attempt < 2; attempt++) {

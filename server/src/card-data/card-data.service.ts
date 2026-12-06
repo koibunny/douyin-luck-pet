@@ -4,9 +4,9 @@ import { GameService } from '../game/game.service';
 @Injectable()
 export class CardDataService {
   constructor(private readonly game: GameService) {}
-  async buildDyCardResponse(openId?: string, _delegateToken?: string): Promise<{ success: boolean; data: string; message?: string }> {
+  async buildDyCardResponse(openId?: string, delegateToken?: string, logid?: string): Promise<{ success: boolean; data: string; message?: string }> {
     try {
-      const payload = await this.game.read(openId);
+      const payload = await this.game.read(openId, { delegateToken, logid });
       return { success: true, data: JSON.stringify(payload) };
     } catch (error: unknown) {
       if (error instanceof HttpException) throw error;

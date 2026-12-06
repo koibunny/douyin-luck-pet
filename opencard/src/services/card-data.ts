@@ -27,7 +27,7 @@ function parseCardDataPayload(raw: unknown): CardData | null {
   }
 
   const record = parsed as Record<string, unknown>
-  if (record.contractVersion === 'luck-pet-2.0.0' && record.views && typeof record.views === 'object') {
+  if (record.contractVersion === 'luck-pet-2.1.0' && record.views && typeof record.views === 'object') {
     return parsed as CardData
   }
 

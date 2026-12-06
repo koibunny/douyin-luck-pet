@@ -21,6 +21,7 @@ export default function Index() {
   const definition = profile ? home?.petDefinition : data?.views.adopt.pets.find(value => value.id === species);
   const assets = home?.assets ?? {}, today = data?.views.fortune.today;
   const locked = busy || playing;
+  useEffect(() => { if (game.error.includes('文字存在风险')) setNameDraft(''); }, [game.error]);
   const savedPetName = pet?.name, savedPetId = pet?.id, hasName = pet?.named;
   const hasProfile = Boolean(profile), previewName = definition?.name;
   useEffect(() => {
@@ -60,7 +61,7 @@ export default function Index() {
   const activeToy = data?.views.shop.items.find(item => item.id === pet?.toy);
   const target = data?.views.play.targets[Math.min(4, Math.floor(game.elapsed / 2000))];
   const history = data?.views.fortune.history ?? [], sign = history[historyPage];
-  const stageMessage = busy ? game.pendingAction === 'rename' ? '正在记住我的新名字…' : game.pendingAction === 'meal' || game.pendingAction === 'snack' ? '正在准备好吃的…' : game.pendingAction.startsWith('play') ? '正在收好这次快乐…' : '马上就好…' : playing ? game.roundHit ? '接住啦！' : '一起点亮小星星' : game.mood === 'fed' ? '好吃！还想和你贴贴♡' : game.mood === 'pat' ? '最喜欢你的摸摸啦♡' : game.mood ? home?.feedback : profile ? '今天也陪着你♡' : '我会记住你给我的名字';
+  const stageMessage = busy ? game.pendingAction === 'rename' || game.pendingAction === 'adopt' ? '正在检测名字…' : game.pendingAction === 'meal' || game.pendingAction === 'snack' ? '正在准备好吃的…' : game.pendingAction.startsWith('play') ? '正在收好这次快乐…' : '马上就好…' : playing ? game.roundHit ? '接住啦！' : '一起点亮小星星' : game.mood === 'fed' ? '好吃！还想和你贴贴♡' : game.mood === 'pat' ? '最喜欢你的摸摸啦♡' : game.mood ? home?.feedback : profile ? '今天也陪着你♡' : '我会记住你给我的名字';
   const error = localError || game.error;
   const picture = (key: string, fallback = '✦', extra = '') => assets[key] ? <Image className={'room-item-image ' + extra} src={assets[key]} mode="aspectFit" /> : <Text className="text-xl leading-6 room-icon-fallback">{fallback}</Text>;
   const selectionLabel = selected ? selectionEquipped ? '已穿戴' + selected.name : ownsSelection ? '穿上' + selected.name : '兑换 ' + selected.price + ' 好运值' : '先点选一件试穿';
@@ -103,11 +104,11 @@ export default function Index() {
         </View>
 
         <View className={'room-context px-4 pt-2 pb-1 shrink-0 ' + (!profile ? 'room-context-adopt' : playing ? 'room-context-home' : 'room-context-' + panel)}>
-          {error ? <View className="room-error"><Text className="text-xs leading-4 room-error-text">{error}</Text><View className="room-sync" onClick={() => void game.refresh()}><Text className="text-xs font-medium leading-4 room-error-text">同步</Text></View></View> : null}
+          {error ? <View className="room-error"><Text className="text-xs leading-4 room-error-text">{error}</Text><View className="room-sync" onClick={() => void game.refresh()}><Text className="text-xs font-medium leading-4 room-error-text">同步</Text></View></View> : home?.safetyNotice ? <View className="room-error"><Text className="text-xs leading-4 room-error-text">{home.safetyNotice}</Text></View> : null}
           {!profile ? <>
             <View className="room-pet-choices">{data.views.adopt.pets.map(option => <View key={option.id} className={'room-pet-choice ' + (species === option.id ? 'room-choice-selected' : '')} onClick={() => changeSpecies(option.id)}><Image className="room-choice-image" src={option.image} mode="aspectFit" /><Text className="text-xs leading-4 room-choice-label">{option.label}</Text></View>)}</View>
-            <View className="room-name-row"><Input className="room-name-input text-base leading-6" type="text" value={nameDraft} maxlength={16} placeholder="给它起个名字" placeholderStyle="color:#8e8475" confirmType="done" disabled={busy} onInput={event => { setNameDraft(event.detail.value); setLocalError(''); }} onConfirm={() => void submitName()} /><View className={'room-solid-button room-name-submit ' + (busy ? 'room-disabled' : '')} onClick={() => void submitName()}><Text className="text-sm font-medium leading-5 room-white-text">{busy ? '正在迎接…' : '领养并命名'}</Text></View></View>
-            <Text className="text-xs leading-4 room-help-text">1–8个汉字、字母或数字 · 免费领养</Text>
+            <View className="room-name-row"><Input className="room-name-input text-base leading-6" type="text" value={nameDraft} maxlength={16} placeholder="给它起个名字" placeholderStyle="color:#8e8475" confirmType="done" disabled={busy} onInput={event => { setNameDraft(event.detail.value); setLocalError(''); }} onConfirm={() => void submitName()} /><View className={'room-solid-button room-name-submit ' + (busy ? 'room-disabled' : '')} onClick={() => void submitName()}><Text className="text-sm font-medium leading-5 room-white-text">{busy ? '检测中…' : '领养并命名'}</Text></View></View>
+            <Text className="text-xs leading-4 room-help-text">内置宠物 · 名字1–8字 · 免费领养</Text>
           </> : playing ? <View className="room-play-instruction"><Text className="text-sm leading-5 room-panel-title">{busy ? '正在收好快乐…' : '点亮星星，和' + pet?.name + '一起跳'}</Text><View className="room-soft-button" onClick={() => { if (!busy) void game.cancel(); }}><Text className="text-xs font-medium leading-4 room-green-text">结束陪玩</Text></View></View>
           : panel === 'home' ? <View className="room-home-prompt">{picture('fortune')}<View className="room-home-copy"><Text className="text-base font-semibold leading-6 room-panel-title">{profile.daily.draw ? '今日祝福已收好' : '每日首签 +20好运值'}</Text><Text className="text-xs leading-4 room-help-text">{profile.daily.draw ? '点抽签，和小伙伴再看一遍' : '点下方抽签，接住今天的小美好'}</Text></View></View>
           : panel === 'fortune' ? <>
@@ -125,8 +126,8 @@ export default function Index() {
             <View className={'room-solid-button room-wear-confirm ' + (!selected || busy || !canWear || selectionEquipped ? 'room-disabled' : '')} onClick={() => { if (selected && !locked && !selectionEquipped) void run({ action: ownsSelection ? 'equip' : 'buy', item: selected.id }); }}><Text className="text-sm font-medium leading-5 room-white-text">{busy ? '正在准备…' : selectionLabel}</Text></View>
           </> : panel === 'name' ? <>
             {header(pet?.named ? '给小伙伴换个名字' : '给小伙伴起个专属名字', 'pets')}
-            <View className="room-name-row"><Input className="room-name-input text-base leading-6" type="text" value={nameDraft} maxlength={16} placeholder="输入宠物名字" placeholderStyle="color:#8e8475" disabled={busy} confirmType="done" onInput={event => { setNameDraft(event.detail.value); setLocalError(''); }} onConfirm={() => void submitName()} /><View className={'room-solid-button room-name-submit ' + (busy ? 'room-disabled' : '')} onClick={() => void submitName()}><Text className="text-sm font-medium leading-5 room-white-text">{busy ? '记住啦…' : '确认名字'}</Text></View></View>
-            <Text className="text-xs leading-4 room-help-text">1–8个汉字、字母或数字 · 免费修改</Text>
+            <View className="room-name-row"><Input className="room-name-input text-base leading-6" type="text" value={nameDraft} maxlength={16} placeholder="输入宠物名字" placeholderStyle="color:#8e8475" disabled={busy} confirmType="done" onInput={event => { setNameDraft(event.detail.value); setLocalError(''); }} onConfirm={() => void submitName()} /><View className={'room-solid-button room-name-submit ' + (busy ? 'room-disabled' : '')} onClick={() => void submitName()}><Text className="text-sm font-medium leading-5 room-white-text">{busy ? '检测中…' : '确认名字'}</Text></View></View>
+            <Text className="text-xs leading-4 room-help-text">1–8个汉字、字母或数字 · 检测后保存</Text>
           </> : panel === 'pets' ? <>
             {header('我的小伙伴')}
             <View className="room-pet-choices">{data.views.adopt.pets.map(option => <View key={option.id} className={'room-pet-choice ' + (profile.active === option.id ? 'room-choice-selected' : '')} onClick={() => changeSpecies(option.id)}><Image className="room-choice-image" src={option.image} mode="aspectFit" /><Text className="text-xs leading-4 room-choice-label">{option.label}</Text></View>)}</View>

@@ -39,32 +39,32 @@ export function applyAction(source: GameState | null, input: ActionInput, now: n
   if (input.action === 'adopt' || input.action === 'switch') {
     if (!input.pet || !PET_IDS.includes(input.pet)) fail('请选择一位小伙伴');
     state.pets[input.pet] ??= newPet(input.pet, date, input.name); state.active = input.pet; delete state.session;
-    state.feedback = `${state.pets[input.pet]!.name}来陪你啦。`;
+    state.feedback = '小伙伴来陪你啦。';
   } else if (input.action === 'rename') {
     pet.name = normalizePetName(input.name); pet.named = true;
-    state.feedback = `从今天起，我叫${pet.name}啦！`;
+    state.feedback = '名字已保存，小伙伴记住啦！';
   } else if (input.action === 'draw') {
     if (!daily.draw) {
       const recent = new Set(state.fortunes.slice(-7).map(x => x.id));
       const pool = SIGN_GROUPS.flatMap((group,g) => group.blessings.map((blessing,i) => ({ id: `${g}-${i}`, date, title: group.title, blessing, suggestion: group.suggestions[i], color: group.color })));
       const choices = pool.filter(x => !recent.has(x.id));
       state.fortunes.push(choices[randomInt(choices.length)]); daily.draw = true; credit(20);
-      state.feedback = `${pet.name}送来今日祝福，好运值加20。`;
+      state.feedback = '小伙伴送来今日祝福，好运值加20。';
     } else state.feedback = '这支今日签已经收好，明天再来见面。';
   } else if (input.action === 'meal') {
     if (daily.meal) fail('今天的免费主粮已喂过，明天再来吧');
     pet.hunger = Math.min(100, pet.hunger + 50); pet.affection += 4; daily.meal = true;
-    state.feedback = `${pet.name}吃饱饱啦！亲密度加4。`;
+    state.feedback = '小伙伴吃饱饱啦！亲密度加4。';
   } else if (input.action === 'pat') {
-    if (!daily.pat) { pet.affection += 2; daily.pat = true; state.feedback = `${pet.name}蹭蹭你的手，亲密度加2。`; }
-    else state.feedback = `${pet.name}舒服地蹭了蹭你的手心。`;
+    if (!daily.pat) { pet.affection += 2; daily.pat = true; state.feedback = '小伙伴蹭蹭你的手，亲密度加2。'; }
+    else state.feedback = '小伙伴舒服地蹭了蹭你的手心。';
   } else if (input.action === 'snack') {
     const item = ITEMS.find(x => x.id === input.item && x.kind === 'snack');
     if (!item) fail('请选择背包里的零食');
     if (daily.snacks >= 3) fail('今天已经吃过3颗零食，明天继续吧');
     if ((state.inventory[item.id] ?? 0) < 1) fail('零食用完啦，先去商店兑换吧');
     state.inventory[item.id]--; daily.snacks++; pet.hunger = Math.min(100, pet.hunger + (item.id === 'cookie' ? 10 : 20)); pet.affection += 2;
-    state.feedback = `${pet.name}：${item.name}真好吃！亲密度加2。`;
+    state.feedback = `${item.name}真好吃！亲密度加2。`;
   } else if (input.action === 'buy') {
     const item = ITEMS.find(x => x.id === input.item);
     if (!item) fail('这件物品暂不可兑换');
@@ -99,7 +99,7 @@ export function applyAction(source: GameState | null, input: ActionInput, now: n
     const valid = new Set((input.hits ?? []).filter(x => Number.isInteger(x.slot) && x.slot >= 0 && x.slot < 5 && Number.isFinite(x.elapsed) && x.elapsed >= x.slot * 2000 && x.elapsed < (x.slot + 1) * 2000).map(x => x.slot));
     delete state.session;
     if (valid.size < 3) state.feedback = '差一点点！再试一次，接住3颗星星就成功。';
-    else if (!daily.play) { daily.play = true; pet.affection += 4; credit(10); state.feedback = `和${pet.name}配合真默契！好运值加10，亲密度加4。`; }
+    else if (!daily.play) { daily.play = true; pet.affection += 4; credit(10); state.feedback = '和小伙伴配合真默契！好运值加10，亲密度加4。'; }
     else state.feedback = '玩得好开心！今天的陪玩奖励已经领过啦。';
   } else fail('暂不支持这个操作');
   return { state };
