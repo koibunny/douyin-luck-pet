@@ -6,10 +6,10 @@ import { PetPortrait } from '@/components/pet-portrait';
 import { usePetGame } from '@/hooks/use-pet-game';
 import type { ActionInput, ItemDefinition, PetId } from '@/types/game';
 import { RoomSurface } from '@/components/room-surface';
+import { isValidPetName, normalizePetNameInput } from '@/lib/pet-name';
 
 type Panel = 'home' | 'fortune' | 'feed' | 'wardrobe' | 'bag' | 'pets' | 'name' | 'growth' | 'history';
 type Slot = 'head' | 'neck' | 'toy';
-const nameValid = (value: string) => /^[\p{Script=Han}A-Za-z0-9]{1,8}$/u.test(value.normalize('NFKC').trim());
 
 export default function Index() {
   const game = usePetGame(), { data, busy, playing } = game;
@@ -41,8 +41,8 @@ export default function Index() {
   };
   const submitName = async () => {
     if (locked) return;
-    const value = nameDraft.normalize('NFKC').trim();
-    if (!nameValid(value)) { setLocalError('名字请用1–8个汉字、字母或数字'); return; }
+    const value = normalizePetNameInput(nameDraft);
+    if (!isValidPetName(value)) { setLocalError('名字请用1–8个汉字、字母或数字'); return; }
     await run({ action: profile ? 'rename' : 'adopt', name: value, ...(profile ? {} : { pet: species }) });
   };
   const action = (next: 'fortune' | 'feed' | 'play' | 'wardrobe') => {
